@@ -1,0 +1,27 @@
+{
+  "name": "bounty",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "biome check --write .",
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check-types": "turbo check-types",
+    "dev:native": "turbo -F native dev",
+    "dev:web": "turbo -F web dev",
+    "dev:server": "turbo -F @bounty/backend dev",
+    "dev:setup": "turbo -F @bounty/backend dev:setup"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "@biomejs/biome": "2.2.6",
+    "ultracite": "5.6.4",
+    "@cloudflare/workers-types": "^4.20250822.0"
+  },
+  "packageManager": "pnpm@10.18.1"
+}
