@@ -1,12 +1,10 @@
 import { createClient, type GenericCtx } from "@convex-dev/better-auth";
 import { convex } from "@convex-dev/better-auth/plugins";
 import { components } from "./_generated/api";
-import { DataModel } from "./_generated/dataModel";
+import type{ DataModel } from "./_generated/dataModel";
 import { query } from "./_generated/server";
 import { betterAuth } from "better-auth";
 import { v } from "convex/values";
-
-const siteUrl = process.env.SITE_URL!;
 
 export const authComponent = createClient<DataModel>(components.betterAuth);
 
@@ -18,12 +16,14 @@ function createAuth(
 		logger: {
 			disabled: optionsOnly,
 		},
-		baseURL: siteUrl,
-		trustedOrigins: [siteUrl],
+		baseURL: process.env.NODE_ENV === 'development' ? 'http://localhost:3001' : 'https://bounty.andronix.app',
+		trustedOrigins: ["localhost:3001", "bounty.andronix.app"],
 		database: authComponent.adapter(ctx),
-		emailAndPassword: {
-			enabled: true,
-			requireEmailVerification: false,
+		socialProviders:{
+			github:{
+					clientId: process.env.GITHUB_CLIENT_ID as string, 
+					clientSecret: process.env.GITHUB_CLIENT_SECRET as string, 
+			}
 		},
 		plugins: [convex()],
 	});

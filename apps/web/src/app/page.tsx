@@ -1,46 +1,45 @@
 "use client";
-import { useQuery } from "convex/react";
-import { api } from "@bounty/backend/convex/_generated/api";
 
-const TITLE_TEXT = `
- ██████╗ ███████╗████████╗████████╗███████╗██████╗
- ██╔══██╗██╔════╝╚══██╔══╝╚══██╔══╝██╔════╝██╔══██╗
- ██████╔╝█████╗     ██║      ██║   █████╗  ██████╔╝
- ██╔══██╗██╔══╝     ██║      ██║   ██╔══╝  ██╔══██╗
- ██████╔╝███████╗   ██║      ██║   ███████╗██║  ██║
- ╚═════╝ ╚══════╝   ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═╝
+import { useConvexAuth } from "convex/react";
+import { DistroCardSkeleton } from "@/components/skeletons/distro-card-skeleton";
+import { DistroGrid } from "./_components/distro-grid";
+import { PageShell } from "@/components/page-shell";
+import Link from "next/link";
 
- ████████╗    ███████╗████████╗ █████╗  ██████╗██╗  ██╗
- ╚══██╔══╝    ██╔════╝╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝
-    ██║       ███████╗   ██║   ███████║██║     █████╔╝
-    ██║       ╚════██║   ██║   ██╔══██║██║     ██╔═██╗
-    ██║       ███████║   ██║   ██║  ██║╚██████╗██║  ██╗
-    ╚═╝       ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
- `;
+export default function HomePage() {
+  const { isLoading } = useConvexAuth();
 
-export default function Home() {
-	const healthCheck = useQuery(api.healthCheck.get);
+  if (isLoading) {
+    return (
+      <PageShell
+        title="Bounties"
+        description="Loading available bounties..."
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <DistroCardSkeleton key={i} />
+          ))}
+        </div>
+      </PageShell>
+    );
+  }
 
-	return (
-		<div className="container mx-auto max-w-3xl px-4 py-2">
-			<pre className="overflow-x-auto font-mono text-sm">{TITLE_TEXT}</pre>
-			<div className="grid gap-6">
-				<section className="rounded-lg border p-4">
-					<h2 className="mb-2 font-medium">API Status</h2>
-					<div className="flex items-center gap-2">
-						<div
-							className={`h-2 w-2 rounded-full ${healthCheck === "OK" ? "bg-green-500" : healthCheck === undefined ? "bg-orange-400" : "bg-red-500"}`}
-						/>
-						<span className="text-sm text-muted-foreground">
-							{healthCheck === undefined
-								? "Checking..."
-								: healthCheck === "OK"
-									? "Connected"
-									: "Error"}
-						</span>
-					</div>
-				</section>
-			</div>
-		</div>
-	);
+  return (
+    <PageShell
+      title="Bounties"
+      description={
+        <span>
+          Upvote the distro you'd like to see improved. Interested in earning rewards?{" "}
+          <Link
+            href="/submissions"
+            className="font-semibold underline hover:text-primary"
+          >
+            Submit your bounty solution
+          </Link>
+        </span>
+      }
+    >
+      <DistroGrid />
+    </PageShell>
+  );
 }

@@ -13,8 +13,10 @@
     "typescript": "catalog:"
   },
   "dependencies": {
-    "convex": "catalog:",
+    "@convex-dev/aggregate": "^0.1.25",
+    "@convex-dev/better-auth": "catalog:",
     "better-auth": "catalog:",
-    "@convex-dev/better-auth": "catalog:"
+    "convex": "catalog:",
+    "effect": "^3.18.4"
   }
 }
